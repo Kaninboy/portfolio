@@ -6,7 +6,7 @@ export default function Footer() {
     <section id="contact" className="scroll-mt-20 pb-10 pt-16">
       <div
         data-reveal
-        className="glass-strong relative overflow-hidden rounded-[36px] px-6 py-12 text-center md:px-16 md:py-16"
+        className="glass-strong relative rounded-[36px] px-6 py-12 text-center md:px-16 md:py-16"
       >
         <span className="text-[12.5px] uppercase tracking-[0.06em] text-dim">
           06 — Contact

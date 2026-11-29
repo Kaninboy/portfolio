@@ -1,5 +1,6 @@
 // Fixed animated aurora behind the page (Glass Aurora design, intensity = 1).
 // Blob alpha scales by --au-a (globals.css): 1 in dark, boosted in light.
+// The fourth blob renders in light mode only (display: none in dark).
 const INTENSITY = 1;
 
 const blobs = [
@@ -30,6 +31,18 @@ const blobs = [
     left: "20vw",
     animation: "au3 46s ease-in-out infinite",
   },
+  {
+    // Light only (.aurora-blob-light): fills the lower right, so glass cards
+    // in the bottom half of the screen also have color behind them to blur
+    background:
+      "radial-gradient(closest-side, oklch(0.64 0.13 235 / calc(0.4 * var(--au-a, 1))), transparent)",
+    width: "50vw",
+    height: "36vw",
+    top: "62vh",
+    left: "55vw",
+    animation: "au2 52s ease-in-out infinite reverse",
+    light: true,
+  },
 ];
 
 export default function Aurora() {
@@ -38,10 +51,10 @@ export default function Aurora() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {blobs.map((style) => (
+      {blobs.map(({ light, ...style }) => (
         <div
           key={style.animation}
-          className="aurora-blob"
+          className={light ? "aurora-blob aurora-blob-light" : "aurora-blob"}
           style={{ ...style, opacity: INTENSITY }}
         />
       ))}

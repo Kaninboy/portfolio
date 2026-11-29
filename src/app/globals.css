@@ -35,6 +35,7 @@
   --ln-022: rgba(255, 255, 255, 0.22);
   --glow: rgba(255, 255, 255, 0.15);
   /* Navbar pill + sliding indicator */
+  --nav-bg: linear-gradient(180deg, var(--gl-009), var(--gl-003));
   --nav-border: var(--ln-012);
   --nav-filter: blur(22px) saturate(160%);
   --nav-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
@@ -52,8 +53,17 @@
   --strong-filter: blur(22px) saturate(160%);
   --strong-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 12px 40px var(--sh);
+  --pill-bg: var(--gl-005);
+  --pill-bg-hover: var(--gl-01);
   --pill-border: var(--ln-016);
+  --pill-filter: blur(16px);
   --pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  /* Navbar round buttons (theme toggle, mobile menu): the old bg-glass-btn /
+     border-line-mid / hover:bg-glass-hover values */
+  --round-bg: var(--gl-005);
+  --round-bg-hover: var(--gl-01);
+  --round-border: var(--ln-012);
+  --round-shadow: none;
   /* Mobile menu dropdown: the navbar's sheen over a dense dark tint, because it
      opens over the hero photo (keeps its links >= 4.5:1 over the white shirt) */
   --menu-bg: linear-gradient(180deg, var(--gl-009), var(--gl-003)),
@@ -92,31 +102,61 @@ html[data-theme="light"] {
   --ln-02: rgba(20, 20, 45, 0.18);
   --ln-022: rgba(20, 20, 45, 0.198);
   --glow: rgba(40, 40, 90, 0.18);
-  /* Light mode: white hairlines + drop shadows read as glass; dark hairlines read as outlines */
-  --nav-border: rgba(255, 255, 255, 0.7);
-  --nav-filter: blur(22px) saturate(150%);
-  --nav-shadow: 0 0 0 0.5px rgba(20, 20, 45, 0.08),
-    0 1px 2px rgba(20, 20, 45, 0.04), 0 10px 32px rgba(40, 40, 90, 0.1);
-  --ind-bg: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.88));
-  --ind-border: rgba(255, 255, 255, 0.95);
-  --ind-shadow: 0 1px 2px rgba(20, 20, 45, 0.1), 0 3px 10px rgba(20, 20, 45, 0.07);
-  /* Light glass: a brighter top-to-bottom sheen, white specular edges and a soft
-     lift shadow, so cards separate from the pale page the way dark cards do */
-  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.42));
-  --glass-border: rgba(255, 255, 255, 0.7);
-  --glass-filter: blur(24px) saturate(150%);
-  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.3), 0 0 0 0.5px rgba(20, 20, 45, 0.06),
-    0 1px 2px rgba(20, 20, 45, 0.04), 0 12px 36px rgba(40, 40, 90, 0.08);
-  --strong-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.45));
-  --strong-border: rgba(255, 255, 255, 0.75);
-  --strong-filter: blur(22px) saturate(150%);
-  --strong-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(255, 255, 255, 0.35),
-    0 0 0 0.5px rgba(20, 20, 45, 0.07), 0 2px 4px rgba(20, 20, 45, 0.04),
-    0 16px 44px rgba(40, 40, 90, 0.11);
-  --pill-border: rgba(255, 255, 255, 0.75);
-  --pill-shadow: inset 0 1px 0 #ffffff, 0 0 0 0.5px rgba(20, 20, 45, 0.08),
-    0 1px 3px rgba(20, 20, 45, 0.08);
+  /* Light glass reads as glass through its edges, not its fill: white on white
+     hides a plain highlight. So every light glass surface draws its border as
+     a two-tone --rim (bright top-left, a faint dark refraction line
+     bottom-right), painted by ::before exactly over a transparent border, so
+     the edge is one line, not two. Add an inner edge glow that leaves the
+     middle clearer than the rim, a top-left specular sheen, and stronger
+     saturation of the aurora behind. */
+  --rim: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.35) 30%,
+    rgba(20, 20, 45, 0.08) 62%, rgba(20, 20, 45, 0.12) 80%, rgba(255, 255, 255, 0.75) 100%);
+  /* Buttons (secondary pills, navbar round buttons, selected nav tab) are a
+     thicker "lens" than the cards: a mostly clear body, a crisp rim bright at
+     top AND bottom (--rim-lens) that runs straight into a 1px inner white
+     band so the edge reads as one thick line (a dark band inside it reads as a
+     second frame), a hairline dark edge outside it, and a soft cool light
+     spilling out under the bottom edge. Text stays dark (fg) for contrast. */
+  --lens-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(236, 240, 250, 0.16));
+  --lens-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(236, 240, 250, 0.32));
+  --lens-filter: blur(12px) saturate(180%) brightness(1.06);
+  --lens-shadow: inset 0 1.5px 0.5px #ffffff, inset 0 -1.5px 0.5px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 0 12px 2px rgba(255, 255, 255, 0.55),
+    0 0 0 0.5px rgba(20, 20, 45, 0.12), 0 4px 10px -2px rgba(40, 40, 90, 0.16),
+    0 9px 18px -8px rgba(185, 212, 255, 0.95);
+  --rim-lens: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 38%,
+    rgba(255, 255, 255, 0.4) 62%, #ffffff 100%);
+  --nav-border: transparent;
+  --nav-filter: blur(22px) saturate(170%) brightness(1.04);
+  --nav-shadow: inset 0 1px 1px #ffffff, inset 0 -1px 1px rgba(20, 20, 45, 0.05),
+    inset 0 0 14px rgba(255, 255, 255, 0.55), 0 0 0 0.5px rgba(20, 20, 45, 0.07),
+    0 1px 2px rgba(20, 20, 45, 0.05), 0 10px 32px rgba(40, 40, 90, 0.12);
+  --ind-bg: var(--lens-bg);
+  --ind-border: transparent;
+  --ind-shadow: var(--lens-shadow);
+  --round-bg: var(--lens-bg);
+  --round-bg-hover: var(--lens-bg-hover);
+  --round-border: transparent;
+  --round-shadow: var(--lens-shadow);
+  --glass-bg: radial-gradient(120% 70% at 0% 0%, rgba(255, 255, 255, 0.4), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.42));
+  --glass-border: transparent;
+  --glass-filter: blur(24px) saturate(170%) brightness(1.04);
+  --glass-shadow: inset 0 1px 1px #ffffff, inset 0 -1px 1px rgba(20, 20, 45, 0.04),
+    inset 0 0 24px rgba(255, 255, 255, 0.5), 0 0 0 0.5px rgba(20, 20, 45, 0.05),
+    0 1px 2px rgba(20, 20, 45, 0.04), 0 14px 40px rgba(40, 40, 90, 0.1);
+  --strong-bg: radial-gradient(120% 70% at 0% 0%, rgba(255, 255, 255, 0.42), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.45));
+  --strong-border: transparent;
+  --strong-filter: blur(22px) saturate(170%) brightness(1.04);
+  --strong-shadow: inset 0 1px 1px #ffffff, inset 0 -1px 1px rgba(20, 20, 45, 0.05),
+    inset 0 0 32px rgba(255, 255, 255, 0.55), 0 0 0 0.5px rgba(20, 20, 45, 0.06),
+    0 2px 4px rgba(20, 20, 45, 0.04), 0 18px 48px rgba(40, 40, 90, 0.13);
+  --pill-bg: var(--lens-bg);
+  --pill-bg-hover: var(--lens-bg-hover);
+  --pill-border: transparent;
+  --pill-filter: var(--lens-filter);
+  --pill-shadow: var(--lens-shadow);
   /* The dropdown opens over the hero photo: a denser fill keeps its links >= 4.5:1 */
   --menu-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.78));
   /* Stronger blobs + lighter vignette: glass needs color behind it to blur */
@@ -161,6 +201,13 @@ body {
     mix-blend-mode: var(--blend);
     will-change: transform;
   }
+  /* Extra blob for light mode only; display: none keeps dark's GPU cost unchanged */
+  .aurora-blob-light {
+    display: none;
+  }
+  html[data-theme="light"] .aurora-blob-light {
+    display: block;
+  }
 
   /* Standard glass surface (cards) */
   .glass {
@@ -182,7 +229,7 @@ body {
 
   /* Floating navbar pill */
   .glass-nav {
-    background: linear-gradient(180deg, var(--gl-009), var(--gl-003));
+    background: var(--nav-bg);
     border: 1px solid var(--nav-border);
     -webkit-backdrop-filter: var(--nav-filter);
     backdrop-filter: var(--nav-filter);
@@ -207,14 +254,51 @@ body {
   /* Secondary glass button */
   .glass-pill {
     border: 1px solid var(--pill-border);
-    background: var(--gl-005);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    background: var(--pill-bg);
+    -webkit-backdrop-filter: var(--pill-filter);
+    backdrop-filter: var(--pill-filter);
     box-shadow: var(--pill-shadow);
     transition: background 0.3s;
   }
   .glass-pill:hover {
-    background: var(--gl-01);
+    background: var(--pill-bg-hover);
+  }
+
+  /* Navbar round buttons (theme toggle, mobile menu) */
+  .glass-round {
+    background: var(--round-bg);
+    border-color: var(--round-border);
+    box-shadow: var(--round-shadow);
+  }
+  .glass-round:hover {
+    background: var(--round-bg-hover);
+  }
+
+  /* Light-mode rim: a gradient ring painted exactly over the (transparent)
+     1px border and masked to it, so it never covers content. :where() keeps
+     the position rule at zero specificity so utilities such as `absolute`
+     (the mobile dropdown) still win. <dialog> (fixed, scrolls) keeps a plain
+     white border instead. */
+  :where(html[data-theme="light"] :is(.glass, .glass-strong, .glass-pill, .glass-nav, .nav-indicator, .glass-round):not(dialog)) {
+    position: relative;
+  }
+  html[data-theme="light"] :is(.glass, .glass-strong, .glass-pill, .glass-nav, .nav-indicator, .glass-round):not(dialog)::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  html[data-theme="light"] :is(.glass-pill, .glass-round, .nav-indicator) {
+    --rim: var(--rim-lens);
+  }
+  html[data-theme="light"] dialog.glass-strong {
+    border-color: rgba(255, 255, 255, 0.6);
   }
 
   /* Primary solid button */

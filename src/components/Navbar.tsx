@@ -32,7 +32,7 @@ const getServerTheme = (): Theme => "dark";
 
 // Circular glass button used for the theme toggle and the mobile menu button
 const roundButton =
-  "relative flex flex-none items-center justify-center rounded-full border border-line-mid bg-glass-btn text-fg transition-colors duration-300 hover:bg-glass-hover";
+  "glass-round relative flex flex-none items-center justify-center rounded-full border text-fg transition-colors duration-300";
 
 function Wordmark({ className = "" }: { className?: string }) {
   return (
