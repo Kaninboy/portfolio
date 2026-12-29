@@ -203,7 +203,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Tools & Platforms",
-    items: ["Git", "Jira", "Confluence", "Docker", "Linux", "Azure", "AWS", "Figma", "Postman", "ELK", "Claude"],
+    items: ["Git", "Jira", "Confluence", "Docker", "Linux", "Azure", "AWS", "Figma", "Postman", "Kibana", "Claude"],
   },
   {
     group: "Languages",
